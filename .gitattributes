@@ -1,0 +1,6 @@
+# 二进制文件明确标记，其余交给 Git 自动判断（不要强制 eol，避免整树换行抖动）
+* text=auto
+
+*.dtx binary
+*.dll binary
+*.ttf binary

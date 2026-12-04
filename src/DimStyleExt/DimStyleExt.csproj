@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>DimStyleExt</AssemblyName>
+    <RootNamespace>DimStyleExt</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.0.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="AcCoreMgd">
+      <HintPath>$(AcadDir)\accoremgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcDbMgd">
+      <HintPath>$(AcadDir)\acdbmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcMgd">
+      <HintPath>$(AcadDir)\acmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AutoCAD Duotab">
+      <HintPath>$(DuotabDllPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+
+  <!-- Duotab 统一 UI 基础件（源码级共享，见 shared/README.md） -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)..\shared\DuotabUi\DuotabTheme.cs" Link="Ui\DuotabTheme.cs" />
+    <Page Include="$(MSBuildThisFileDirectory)..\shared\DuotabUi\Theme\ExtensionTheme.xaml" Link="Theme\ExtensionTheme.xaml" />
+  </ItemGroup>
+
+</Project>

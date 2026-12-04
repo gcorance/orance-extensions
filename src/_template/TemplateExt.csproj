@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>TemplateExt</AssemblyName>
+    <RootNamespace>TemplateExt</RootNamespace>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <!-- 拷贝模板后全局替换 TemplateExt / TemplateExtension / TemplateClass 为实际名称 -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- AutoCAD 2020 托管程序集：$(AcadDir) 由根 Directory.Build.props 提供 -->
+    <Reference Include="acmgd">
+      <HintPath>$(AcadDir)\acmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="acdbmgd">
+      <HintPath>$(AcadDir)\acdbmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="accoremgd">
+      <HintPath>$(AcadDir)\accoremgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Duotab 主程序：$(DuotabDllPath) 由根 Directory.Build.props 提供 -->
+    <Reference Include="AutoCAD Duotab">
+      <HintPath>$(DuotabDllPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

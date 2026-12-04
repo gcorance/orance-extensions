@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>Miaochuan</AssemblyName>
+    <RootNamespace>Miaochuan</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <UseWPF>true</UseWPF>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 编译期引用真实宿主（$(DuotabDllPath)，见根 Directory.Build.props）。
+         原工程引用的是 orance.store 的契约 shim（程序集身份 AutoCAD Duotab 4.1.9817.29231）；
+         运行时按简单名绑定，直接引用 4.1.9801.18812 的宿主同样可用，故本仓库不再需要 shim。 -->
+    <Reference Include="AutoCAD Duotab">
+      <HintPath>$(DuotabDllPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcCoreMgd">
+      <HintPath>$(AcadDir)\AcCoreMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcDbMgd">
+      <HintPath>$(AcadDir)\AcDbMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcMgd">
+      <HintPath>$(AcadDir)\AcMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

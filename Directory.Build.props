@@ -1,0 +1,52 @@
+<Project>
+
+  <!-- ==========================================================================
+       仓库级构建约定（所有 src/*.csproj 自动继承）
+
+       需要两个外部依赖目录（都不入库）：
+         DuotabDir   Duotab 安装目录，里面必须有 AutoCAD Duotab.dll
+         AcadDir     AutoCAD 2020 安装目录（acmgd / acdbmgd / accoremgd）
+
+       解析顺序：命令行 -p:DuotabDir=... > 环境变量 DUOTAB_DIR > 本机私有文件
+         Directory.Build.user.props（已被 .gitignore 忽略）> 常见安装位置自动探测。
+       参考 GitHub 用法：
+         set DUOTAB_DIR=D:\Duotab
+         set ACAD_DIR=C:\Program Files\Autodesk\AutoCAD 2020
+       ========================================================================== -->
+
+  <!-- 本机私有覆盖（可选，不入库）：里面写 DuotabDir / AcadDir / MBatchPlotDir -->
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.user.props"
+          Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.user.props')" />
+
+  <PropertyGroup>
+    <!-- 1) 显式参数 -p:DuotabDir=...  2) 环境变量 DUOTAB_DIR  3) 常见安装位置 -->
+    <DuotabDir Condition="'$(DuotabDir)' == '' and '$(DUOTAB_DIR)' != ''">$(DUOTAB_DIR)</DuotabDir>
+    <DuotabDir Condition="'$(DuotabDir)' == '' and Exists('C:\Program Files\AutoCAD Duotab\AutoCAD Duotab.dll')">C:\Program Files\AutoCAD Duotab</DuotabDir>
+    <DuotabDir Condition="'$(DuotabDir)' == '' and Exists('C:\Program Files (x86)\AutoCAD Duotab\AutoCAD Duotab.dll')">C:\Program Files (x86)\AutoCAD Duotab</DuotabDir>
+    <DuotabDir Condition="'$(DuotabDir)' == '' and Exists('D:\Duotab\AutoCAD Duotab.dll')">D:\Duotab</DuotabDir>
+    <DuotabDir Condition="'$(DuotabDir)' == '' and Exists('$(ProgramFiles)\AutoCAD Duotab\AutoCAD Duotab.dll')">$(ProgramFiles)\AutoCAD Duotab</DuotabDir>
+    <DuotabDllPath Condition="'$(DuotabDllPath)' == '' and '$(DuotabDir)' != ''">$(DuotabDir)\AutoCAD Duotab.dll</DuotabDllPath>
+
+    <!-- AutoCAD 托管程序集目录（默认 2020，插件全部按 2020 API 编译） -->
+    <AcadDir Condition="'$(AcadDir)' == '' and '$(ACAD_DIR)' != ''">$(ACAD_DIR)</AcadDir>
+    <AcadDir Condition="'$(AcadDir)' == ''">C:\Program Files\Autodesk\AutoCAD 2020</AcadDir>
+
+    <!-- MBatchPlotExt 的可选依赖：原 M-BatchPlot 安装目录里的 itextsharp.dll（PDF 合并用） -->
+    <MBatchPlotDir Condition="'$(MBatchPlotDir)' == '' and '$(MBATCHPLOT_DIR)' != ''">$(MBATCHPLOT_DIR)</MBatchPlotDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <LangVersion Condition="'$(LangVersion)' == ''">latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <!-- 宿主 DLL 缺失时给一句能看懂的报错，而不是 Fody/ResolveAssemblyReference 的天书 -->
+  <Target Name="CheckDuotabHost" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(DesignTimeBuild)' != 'true' and !Exists('$(DuotabDllPath)')">
+    <Error Text="找不到 Duotab 宿主：$(DuotabDllPath)。请设置环境变量 DUOTAB_DIR 指向 Duotab 安装目录（该目录下应有 AutoCAD Duotab.dll），或加 -p:DuotabDir=...，或在本机 Directory.Build.user.props 里写 DuotabDir。" />
+  </Target>
+
+</Project>

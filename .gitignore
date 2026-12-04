@@ -1,0 +1,25 @@
+# 构建产物
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# 打包中间产物
+*.dll
+*.pdb
+!dist/**/*.dtx
+
+# 本地调试/截图/日志
+*.log
+_shot*.png
+*.tmp
+
+# 外部依赖（不入库）
+sdk/arx2020/
+sdk/arx2025/
+__pycache__/
+*.pyc
+
+# 本机私有构建路径（不要提交）
+Directory.Build.user.props

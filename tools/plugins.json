@@ -1,0 +1,374 @@
+{
+  "AttEditExt": {
+    "project": "AttEditExt",
+    "assembly": "AttEditExt",
+    "dtx": "AttEdit.dtx",
+    "displayName": "批量改块属性",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "ATFEDIT"
+    ],
+    "summary": "移植自 31ATF(批量改块属性v1.1).LSP（LPACMQ）。"
+  },
+  "BeamDemoExt": {
+    "project": "BeamDemoExt",
+    "assembly": "BeamDemoExt",
+    "dtx": "BeamDemo.dtx",
+    "displayName": "钢梁绘制+",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "BDDEMO",
+      "BDDINFO",
+      "BDDCLEAN",
+      "BDDON"
+    ],
+    "summary": "**独立扩展，与 SteelBeamExt 完全无关**：不同命令（LL*/LH* 画梁 + BDD* 工具）、不同 XData App（BDDEMO）、不同 Trace（%TEMP%\\BeamDemoExt_trace.log）。几何口径**逐字移植** SteelBeamExt / orancetools。"
+  },
+  "BlockLibExt": {
+    "project": "BlockLibExt",
+    "assembly": "BlockLibExt",
+    "dtx": "BlockLib.dtx",
+    "displayName": "常用块",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "CYK",
+      "CYKEXEC"
+    ],
+    "summary": "常用块（图库）v1.0"
+  },
+  "BlockTextEditExt": {
+    "project": "BlockTextEditExt",
+    "assembly": "BlockTextEditExt",
+    "dtx": "BlockTextEdit.dtx",
+    "displayName": "块内文字修改",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "BLKTXTEDIT"
+    ],
+    "summary": "移植 LISP `nameless:Modifying-Text-within-Block`（`G:/dsh/duotab/_src/blockText.lsp` 第 1–17 行）。"
+  },
+  "ColumnDimExt": {
+    "project": "ColumnDimExt",
+    "assembly": "ColumnDimExt",
+    "dtx": "ColumnDim.dtx",
+    "displayName": "柱定位",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "ZDW",
+      "ZDWEXEC"
+    ],
+    "summary": "- 命令：`ZDW` 打开面板；`ZDWEXEC` 命令上下文执行（面板内部调用，也可直接输入＝按上次设置标注）。- 面板（WPF，合并 Duotab 宿主 12 字典，约 268 宽）：标注颜色（AutoCAD 颜色对话框，默认 ACI 3 绿）+ 小预览；H 字高（默认 3，写 dimtxt 覆盖）/ d 偏移（默认 2，×DIMSCALE）；标注样式下拉（默认：上次 → TSSD_100_1"
+  },
+  "DimAvoidExt": {
+    "project": "DimAvoidExt",
+    "assembly": "DimAvoidExt",
+    "dtx": "DimAvoid.dtx",
+    "displayName": "尺寸避让",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_DimAvoid",
+      "Duotab_DimAvoidExec"
+    ],
+    "summary": "复刻探索者 TSSD『TS 工具 → 尺寸 → 重叠处理』（CHDCHL，即\"尺寸避让\"）：选择一组尺寸，同一尺寸线上区间重叠的尺寸自动错开排到第 2/3/… 排。"
+  },
+  "DimStyleExt": {
+    "project": "DimStyleExt",
+    "assembly": "DimStyleExt",
+    "dtx": "DimStyle.dtx",
+    "displayName": "标注样式",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_DimStyle",
+      "Duotab_DimStyleExec"
+    ],
+    "summary": "整合 orancetools2026.lsp 中的 `GC@AB#DiSt`（TSSD标注样式）与 `GC@ABa#DiSt`（Dimensi标注样式）。"
+  },
+  "FontManagerExt": {
+    "project": "FontManagerExt",
+    "assembly": "FontManagerExt",
+    "dtx": "FontManager.dtx",
+    "displayName": "字体管理",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "FONTMGR",
+      "FONTMGREXEC"
+    ],
+    "summary": "移植自 LISP `EA:Font-Management`（`G:/dsh/duotab/_src/font.lsp` 第 1–289 行，含 DCL 布局）。"
+  },
+  "HideStateExt": {
+    "project": "HideStateExt",
+    "assembly": "HideStateExt",
+    "dtx": "HideState.dtx",
+    "displayName": "隐藏对象管理",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_HideState",
+      "Duotab_HideStateExec"
+    ],
+    "summary": "移植 LSP `orancetools2026.lsp` 中 `Hide#State#Management`（隐藏对象管理，原快捷键 Q3）为 AutoCAD Duotab 的 .dtx 扩展。"
+  },
+  "InputControl": {
+    "project": "InputControl",
+    "assembly": "InputControl",
+    "dtx": "InputControl.dtx",
+    "displayName": "输入控制",
+    "version": "4,0,0,0",
+    "iconText": "",
+    "commands": [],
+    "summary": "对整个 AutoCAD 主窗口解除 IME 关联，覆盖最广"
+  },
+  "InsertBlocksExt": {
+    "project": "InsertBlocksExt",
+    "assembly": "InsertBlocksExt",
+    "dtx": "InsertBlocks.dtx",
+    "displayName": "插入块",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "INSBLK"
+    ],
+    "summary": "移植 LISP `GC@BG#InsertBlocks`（`G:/dsh/duotab/_src/insblk.lsp` 第 69-99 行）。"
+  },
+  "LayerManagerExt": {
+    "project": "LayerManagerExt",
+    "assembly": "LayerManagerExt",
+    "dtx": "LayerManager.dtx",
+    "displayName": "图层管理",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_LayerManager"
+    ],
+    "summary": "移植 LSP `orancetools2026.lsp` 中 `orance#Layer_Management`（TongMsk 常用图层管理 by GaoChen）为 AutoCAD Duotab 的 .dtx 扩展。"
+  },
+  "LayerStateExt": {
+    "project": "LayerStateExt",
+    "assembly": "LayerStateExt",
+    "dtx": "LayerState.dtx",
+    "displayName": "图层状态管理",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_LayerState",
+      "Duotab_LayerStateExec"
+    ],
+    "summary": "移植 LSP `orancetools2026.lsp` 中 `Layer#State#Management`（图层状态管理，原快捷键 Q2）为 AutoCAD Duotab 的 .dtx 扩展。"
+  },
+  "LayerToolsExt": {
+    "project": "LayerToolsExt",
+    "assembly": "LayerToolsExt",
+    "dtx": "LayerTools.dtx",
+    "displayName": "图层工具",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "LAYTOOLS",
+      "LAYTOOLS_EXEC"
+    ],
+    "summary": "移植自 贱人工具箱5.8（浩辰）「图层工具」面板。命令 `LAYTOOLS` 打开面板，执行命令 `LAYTOOLS_EXEC`（内部）。"
+  },
+  "LispHotkeyExt": {
+    "project": "LispHotkeyExt",
+    "assembly": "LispHotkeyExt",
+    "dtx": "LispHotkey.dtx",
+    "displayName": "LISP 快捷命令",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [],
+    "summary": "AutoCAD Duotab 扩展：自定义 LISP 快捷命令"
+  },
+  "MBatchPlotExt": {
+    "project": "MBatchPlotExt",
+    "assembly": "MBatchPlotExt",
+    "dtx": "MBatchPlot.dtx",
+    "displayName": "批量打印",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [],
+    "summary": "Rebuilds M-BatchPlot V20260808A as a Duotab extension. The original core is a native C++ ARX that can't be decompiled into usable source, so this version is reimplemented from the help manual (BPHelp."
+  },
+  "Miaochuan": {
+    "project": "Miaochuan",
+    "assembly": "Miaochuan",
+    "dtx": "Miaochuan.dtx",
+    "displayName": "妙传",
+    "version": "4,0,0,0",
+    "iconText": "",
+    "commands": [],
+    "summary": "把 XTab / Duotab 内置的「妙传」剪贴板功能，按 `XTab.FucPackage.ClipboardShare` 的源码移植成一个可独立安装的 `.dtx` 插件。Duotab 与 orance.store 都能加载它。"
+  },
+  "PicFillExt": {
+    "project": "PicFillExt",
+    "assembly": "PicFillExt",
+    "dtx": "PicFill.dtx",
+    "displayName": "图层填充",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_PicFill",
+      "Duotab_PicFillExec",
+      "Duotab_PicFillPick"
+    ],
+    "summary": "移植 `orancetools2026.lsp` 中 `GC@AC#PicFill`（图层填充）为 Duotab 扩展：面板点填充类型按钮 → 框选对象填充或拾取内部点填充，图案/比例/图层逐字对齐 LSP `AC_Tbl`。"
+  },
+  "ProfileSteelExt": {
+    "project": "ProfileSteelExt",
+    "assembly": "ProfileSteelExt",
+    "dtx": "ProfileSteel.dtx",
+    "displayName": "插型钢",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_ProfileSteel_Exec",
+      "Duotab_PS_SymExec"
+    ],
+    "summary": "移植自 `06插型钢（XG）.lsp`（刘智 v1.0）。命令 `XG`，命令行交互与原 LSP 一致。"
+  },
+  "PutColExt": {
+    "project": "PutColExt",
+    "assembly": "PutColExt",
+    "dtx": "PutCol.dtx",
+    "displayName": "钢柱布置",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_PutCol",
+      "Duotab_PutColExec"
+    ],
+    "summary": "整合 `orancetools2026.lsp` 中 `GC@AL#PutCol`（钢柱绘制）与 `GC@AA#PutCol`（钢柱绘制-旧）为一个 Duotab 扩展：面板选模式/改参数，命令上下文拾取插入点后 DrawJig 拖拽布置。"
+  },
+  "QuickBlockExt": {
+    "project": "QuickBlockExt",
+    "assembly": "QuickBlockExt",
+    "dtx": "QuickBlock.dtx",
+    "displayName": "快速建块",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [],
+    "summary": "命令：`QKB`（可在设置页改）"
+  },
+  "QuickSelectExt": {
+    "project": "QuickSelectExt",
+    "assembly": "QuickSelectExt",
+    "dtx": "QuickSelect.dtx",
+    "displayName": "快速选择",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_QuickSelect"
+    ],
+    "summary": "移植 `orancetools2026.lsp` 的 `XC#QUICKSELECT`（小菜快速选择）为 AutoCAD Duotab 的 .dtx 扩展。"
+  },
+  "RebarExt": {
+    "project": "RebarExt",
+    "assembly": "RebarExt",
+    "dtx": "Rebar.dtx",
+    "displayName": "钢筋绘制",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [],
+    "summary": "这个扩展把 `orancetools2026.lsp` 里的 `GC@AE#PullRe`、`GC@AJ#PullRe135`、`GC@Draw-stirrups`（林霄云 ReinforceBar / ReinforceBar_G）移植过来，打包成一个 Duotab 扩展。"
+  },
+  "SlabSupportExt": {
+    "project": "SlabSupportExt",
+    "assembly": "SlabSupportExt",
+    "dtx": "SlabSupport.dtx",
+    "displayName": "板支座钢筋",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [],
+    "summary": "- SBYHMB 识别用户模板：出图/绘图比例、梁宽范围、梁/墙/柱/洞/悬挑/文字图层 → 存图纸 NOD `SLABSUP_TEMPLATE`。- SDZZJ 绘制支座钢筋：等级/规格/面积、外伸 1/n、模数取整、中心距/净跨、标注形式、左右取齐、跨板拉通、编号/前缀。- 几何：共线小间隙合并、双线配对（梁宽区间）、单线梁、端点按间隙容差外延（闭合图形角部不相交）。- 计算书：预留 ISla"
+  },
+  "SteelBeamExt": {
+    "project": "SteelBeamExt",
+    "assembly": "SteelBeamExt",
+    "dtx": "SteelBeam.dtx",
+    "displayName": "钢梁绘制",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "Duotab_SteelBeam"
+    ],
+    "summary": "把 orancetools 的钢梁绘制做成 AutoCAD Duotab 扩展：**8 种梁型（DD1~DD4 直梁 / DH1~DH4 弧梁）**，设置页按梁型设快捷命令；**单双线、比例系数、梁宽、梁编号全部是全局统一设置**。"
+  },
+  "SysVarLockExt": {
+    "project": "SysVarLockExt",
+    "assembly": "SysVarLockExt",
+    "dtx": "SysVarLockExt.dtx",
+    "displayName": "系统变量锁定",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [],
+    "summary": "Duotab .dtx 扩展，不注册命令，在 Duotab 扩展设置页里操作。"
+  },
+  "TextBrushExt": {
+    "project": "TextBrushExt",
+    "assembly": "TextBrushExt",
+    "dtx": "TextBrush.dtx",
+    "displayName": "文字刷",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "TEXTBRUSH"
+    ],
+    "summary": "移植 `G:/dsh/duotab/_src/brush.lsp` 的 `Text-brush`。"
+  },
+  "TextEditExt": {
+    "project": "TextEditExt",
+    "assembly": "TextEditExt",
+    "dtx": "TextEdit.dtx",
+    "displayName": "文本编辑",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "TXBJ"
+    ],
+    "summary": "文本编辑 v1.0（仿探索者 DHBJ）"
+  },
+  "WeldSeamExt": {
+    "project": "WeldSeamExt",
+    "assembly": "WeldSeamExt",
+    "dtx": "WeldSeam.dtx",
+    "displayName": "标注焊缝",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "HF"
+    ],
+    "summary": "移植自 `orancetools2026.lsp` 的 **Weld-seam-drawing** 一族（`dcl_bzhf` / `jhf` / `shf` / `djh` /`sv` / `dv` / `dv2` + `hfdim` / `pt` / `hfxch` / `hfyhb` / `hfxth` / `hfwqht`），做成 Duotab 托管扩展。独立于 QuickSelectEx"
+  },
+  "WordLibExt": {
+    "project": "WordLibExt",
+    "assembly": "WordLibExt",
+    "dtx": "WordLib.dtx",
+    "displayName": "常用词库",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "CYC",
+      "CYCEXEC"
+    ],
+    "summary": "常用词库 v1.0"
+  },
+  "YunXianExt": {
+    "project": "YunXianExt",
+    "assembly": "YunXianExt",
+    "dtx": "YunXian.dtx",
+    "displayName": "图纸批注",
+    "version": "4.0.0.0",
+    "iconText": "",
+    "commands": [
+      "YUNXIAN"
+    ],
+    "summary": "移植自 `04老版图纸批注（YX，YunXian_rename）.VLX`（Gavin 图纸批注 V3.0）。"
+  }
+}

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>LayerToolsExt</AssemblyName>
+    <RootNamespace>LayerToolsExt</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <!-- 拷贝模板后全局替换 LayerToolsExt / LayerToolsExtension / TemplateClass 为实际名称 -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- AutoCAD 2020 托管程序集（按本机安装路径调整） -->
+    <Reference Include="acmgd">
+      <HintPath>$(AcadDir)\acmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="acdbmgd">
+      <HintPath>$(AcadDir)\acdbmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="accoremgd">
+      <HintPath>$(AcadDir)\accoremgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Duotab 主程序（按本机安装路径调整） -->
+    <Reference Include="AutoCAD Duotab">
+      <HintPath>$(DuotabDllPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+
+  <!-- Duotab 统一 UI 基础件（源码级共享，见 shared/README.md） -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)..\shared\DuotabUi\DuotabTheme.cs" Link="Ui\DuotabTheme.cs" />
+    <Page Include="$(MSBuildThisFileDirectory)..\shared\DuotabUi\Theme\ExtensionTheme.xaml" Link="Theme\ExtensionTheme.xaml" />
+  </ItemGroup>
+
+</Project>

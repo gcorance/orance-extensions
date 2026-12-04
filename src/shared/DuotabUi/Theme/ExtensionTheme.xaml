@@ -1,0 +1,202 @@
+<!--
+    Duotab / XTab 扩展通用主题包（自包含）
+    ============================================================
+    用途：供 .dtx 插件在不引用 Duotab.dll / XTab.dll 的前提下，
+          使用与宿主一致的配色、圆角、边框与基础控件外观。
+
+    用法：在你的窗口 XAML 里合并本字典
+        <Window.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/你的程序集;component/Theme/ExtensionTheme.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary>
+        </Window.Resources>
+
+    约定：键名与宿主完全一致（Blue / NormalBorder / NormalBackground …），
+          若插件运行在宿主内且已加载宿主字典，同名键不会冲突，值为同一色。
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============ 一、颜色令牌（与宿主 vardictionary 完全一致） ============ -->
+    <SolidColorBrush x:Key="Foregroud"               Color="#FF000000" />
+    <SolidColorBrush x:Key="SubForegroud"            Color="#FF808080" />
+    <SolidColorBrush x:Key="WeakForegroud"           Color="#FFC1C1C1" />
+    <SolidColorBrush x:Key="TitleForeground"         Color="#FF777777" />
+    <SolidColorBrush x:Key="TitleForegroud"          Color="#FF001A68" />
+
+    <SolidColorBrush x:Key="AppBackground"           Color="#FFF0F0F0" />
+    <SolidColorBrush x:Key="NormalBackground"        Color="#FFF8F8F8" />
+    <SolidColorBrush x:Key="NormalBorderBackground"  Color="#FFFBFBFB" />
+    <SolidColorBrush x:Key="HoverBackground"         Color="#FFF6F6F6" />
+
+    <SolidColorBrush x:Key="NormalBorder"            Color="#FFE5E5E5" />
+    <SolidColorBrush x:Key="TextBorderColor"         Color="#FFE1E1E2" />
+    <SolidColorBrush x:Key="ShadowBorder"            Color="#FF868686" />
+
+    <SolidColorBrush x:Key="Blue"                    Color="#FF0063B1" />
+    <SolidColorBrush x:Key="BlueBrush"               Color="#FF008BFF" />
+    <SolidColorBrush x:Key="HoverBlueBrush"          Color="#FF46ABFF" />
+    <SolidColorBrush x:Key="DownBlueBrush"           Color="#FF0067BD" />
+    <SolidColorBrush x:Key="Highlight"               Color="#FF0066C0" />
+    <SolidColorBrush x:Key="HighliteBorder"          Color="#FF0066C0" />
+    <SolidColorBrush x:Key="LightBlue"               Color="#FFE5F3FF" />
+
+    <SolidColorBrush x:Key="Green"                   Color="#FF165A35" />
+    <SolidColorBrush x:Key="Brown"                   Color="#FF9D5D00" />
+    <SolidColorBrush x:Key="Red"                     Color="#FFD13438" />
+    <SolidColorBrush x:Key="Rose"                    Color="#FFF46B6F" />
+
+    <!-- ============ 二、尺寸与字体约定 ============ -->
+    <!-- 宿主模板里圆角一律 5；边框 1px；行高 26~28 -->
+    <CornerRadius x:Key="DuotabCornerRadius">5</CornerRadius>
+    <Thickness    x:Key="DuotabBorderThickness">1</Thickness>
+    <sys:Double   x:Key="DuotabRowHeight" xmlns:sys="clr-namespace:System;assembly=mscorlib">28</sys:Double>
+
+    <!-- 字体：宿主内嵌了 Segoe Fluent Icons 与 JetBrains Mono；
+         插件不引用 DLL 时用系统字体回退，保持观感接近 -->
+    <FontFamily x:Key="DuotabUiFont">Microsoft YaHei UI, Segoe UI, SimSun</FontFamily>
+    <FontFamily x:Key="DuotabMonoFont">Consolas, JetBrains Mono, Courier New</FontFamily>
+
+    <!-- ============ 三、基础控件样式 ============ -->
+
+    <!-- 主按钮：蓝底白字，用于「确定 / 安装 / 主要操作」 -->
+    <Style x:Key="DuotabPrimaryButton" TargetType="Button">
+        <Setter Property="Height" Value="28" />
+        <Setter Property="MinWidth" Value="75" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Background" Value="{StaticResource Blue}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Blue}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{StaticResource DuotabUiFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="5">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource HoverBlueBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource DownBlueBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource NormalBorder}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource NormalBorder}" />
+                            <Setter Property="Foreground" Value="{StaticResource SubForegroud}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 次按钮：白底描边，用于「取消 / 卸载 / 次要操作」 -->
+    <Style x:Key="DuotabSecondaryButton" TargetType="Button">
+        <Setter Property="Height" Value="28" />
+        <Setter Property="MinWidth" Value="75" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Foreground" Value="{StaticResource Foregroud}" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="{StaticResource NormalBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{StaticResource DuotabUiFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="5">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource HoverBackground}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BlueBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource LightBlue}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource WeakForegroud}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 输入框：与宿主一致的白底 + 浅灰边框，聚焦时蓝边 -->
+    <Style x:Key="DuotabTextBox" TargetType="TextBox">
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="4,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="BorderBrush" Value="{StaticResource TextBorderColor}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontFamily" Value="{StaticResource DuotabUiFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="5">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Blue}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource NormalBackground}" />
+                            <Setter Property="Foreground" Value="{StaticResource WeakForegroud}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 分组标题文字：宿主里标题统一用 TitleForeground 灰、字号 12，正文 12~13 -->
+    <Style x:Key="DuotabSectionTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DuotabUiFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource TitleForeground}" />
+        <Setter Property="Margin" Value="0,10,0,4" />
+    </Style>
+
+    <Style x:Key="DuotabBodyText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DuotabUiFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource Foregroud}" />
+    </Style>
+
+    <Style x:Key="DuotabHintText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DuotabUiFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource SubForegroud}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+</ResourceDictionary>
